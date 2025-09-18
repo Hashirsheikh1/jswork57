@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h2>Colors Array (Steps a–g)</h2>
+  <div id="out"></div>
+
+  <script>
+    const out = document.getElementById('out');
+    const log = (label, arr) => {
+      const div = document.createElement('div');
+      div.className = 'step';
+      div.innerHTML = `<span class="label">${label}:</span> ${arr.join(', ')}`;
+      out.appendChild(div);
+    };
+
+    let colors = ['Red', 'Green', 'Blue'];
+    log('Initial array', colors);
+
+    let cBeg = prompt('a) Enter a color to add at the beginning:', 'Purple');
+    if (cBeg !== null && cBeg !== '') colors.unshift(cBeg);
+    log('After (a) add to beginning', colors);
+
+    let cEnd = prompt('b) Enter a color to add at the end:', 'Orange');
+    if (cEnd !== null && cEnd !== '') colors.push(cEnd);
+    log('After (b) add to end', colors);
+
+    let c1 = prompt('c) Enter first color to add at the beginning:', 'Pink');
+    let c2 = prompt('c) Enter second color to add at the beginning:', 'Yellow');
+    const addBeg = [];
+    if (c1 !== null && c1 !== '') addBeg.push(c1);
+    if (c2 !== null && c2 !== '') addBeg.push(c2);
+    if (addBeg.length) colors.unshift(...addBeg);
+    log('After (c) add two more to beginning', colors);
+
+    if (colors.length) colors.shift();
+    log('After (d) delete first color', colors);
+
+    if (colors.length) colors.pop();
+    log('After (e) delete last color', colors);
+
+    let idxAdd = prompt(`f) Enter index to insert a color (0 to ${colors.length}):`, '0');
+    let colorAtIdx = prompt('f) Enter the color name to insert:', 'Cyan');
+    if (idxAdd !== null && colorAtIdx !== null && colorAtIdx !== '') {
+      let i = parseInt(idxAdd, 10);
+      if (!Number.isNaN(i)) {
+        i = Math.max(0, Math.min(i, colors.length));
+        colors.splice(i, 0, colorAtIdx);
+      }
+    }
+    log('After (f) insert at index', colors);
+
+    let idxDel = prompt(`g) Enter starting index to delete from (0 to ${colors.length - 1}):`, '0');
+    let countDel = prompt('g) How many colors to delete?', '1');
+    if (idxDel !== null && countDel !== null) {
+      let start = parseInt(idxDel, 10);
+      let count = parseInt(countDel, 10);
+      if (!Number.isNaN(start) && !Number.isNaN(count) && count > 0) {
+        start = Math.max(0, Math.min(start, colors.length));
+        colors.splice(start, count);
+      }
+    }
+    log('After (g) delete from index', colors);
+  </script>
+</body>
+</html>
